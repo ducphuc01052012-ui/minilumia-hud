@@ -12,6 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: '9.8.2' }
       - run: unzip -o minilumia-hud.zip
+      - run: unzip -o minilumia-189.zip
       - working-directory: minilumia-hud
         run: |
           mkdir out
@@ -19,5 +20,10 @@ jobs:
             gradle clean build --no-daemon -Pmc=$v
             cp build/libs/minilumia-hud-$v-1.1.0.jar out/minilumia-hud-$v.jar
           done
+      - working-directory: minilumia-189
+        continue-on-error: true
+        run: |
+          gradle build --no-daemon
+          cp build/libs/minilumia-189-1.0.0.jar ../minilumia-hud/out/minilumia-hud-1.8.9.jar
       - run: gh release create "build-${{ github.run_number }}" minilumia-hud/out/*.jar --title "HUD ${{ github.run_number }}" --latest
         env: { GH_TOKEN: "${{ github.token }}" }
