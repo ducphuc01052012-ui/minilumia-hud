@@ -13,6 +13,7 @@ jobs:
         with: { gradle-version: '9.8.2' }
       - run: unzip -o minilumia-hud.zip
       - run: unzip -o minilumia-189.zip
+      - run: cp DeathButtons.java MinilumiaHud.java minilumia-hud/src/main/java/minilumia/
       - working-directory: minilumia-hud
         run: |
           mkdir out
